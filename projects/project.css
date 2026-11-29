@@ -125,6 +125,20 @@ h2 {
   margin-top: 14px;
 }
 
+.project-youtube {
+  width: min(760px, 100%);
+  margin: 28px auto 0;
+}
+
+.project-youtube iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border: 0;
+  border-radius: 16px;
+}
+
 .about-project-decoration {
   float: right;
   width: clamp(180px, 30%, 260px);
@@ -232,33 +246,33 @@ h2 {
   color: var(--link-yellow);
 }
 
-.bass-design-gallery {
+.design-gallery {
   display: grid;
   gap: 10px;
   margin: 20px auto 0;
 }
 
-.bass-design-gallery-pair {
+.design-gallery-pair {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   max-width: 600px;
 }
 
-.bass-design-gallery-single {
+.design-gallery-single {
   grid-template-columns: 1fr;
   max-width: 300px;
 }
 
-.bass-design-gallery-four {
+.design-gallery-four {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   max-width: 800px;
 }
 
-.bass-design-gallery-three {
+.design-gallery-three {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   max-width: 600px;
 }
 
-.bass-design-gallery figure {
+.design-gallery figure {
   aspect-ratio: 1 / 1;
   margin: 0;
   overflow: hidden;
@@ -268,16 +282,35 @@ h2 {
   transition: transform 180ms ease, box-shadow 180ms ease;
 }
 
-.bass-design-gallery figure:hover {
+.design-gallery figure:hover {
   transform: translateY(-3px);
   box-shadow: 0 8px 18px rgba(0, 0, 0, .16);
 }
 
-.bass-design-gallery img {
+.design-gallery img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+.design-gallery figure:has(figcaption) {
+  aspect-ratio: auto;
+  overflow: visible;
+}
+
+.design-gallery figure:has(figcaption) img {
+  height: auto;
+  aspect-ratio: 1 / 1;
+  border-radius: 11px 11px 0 0;
+}
+
+.design-gallery figcaption {
+  padding: 9px 12px;
+  border-top: 1px solid rgba(255, 255, 255, .35);
+  font-family: sans-serif;
+  font-size: 14px;
+  text-align: center;
 }
 
 .bass-cnc-video {
@@ -568,11 +601,11 @@ h2 {
     grid-column: auto;
   }
 
-  .bass-design-gallery {
+  .design-gallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .bass-design-gallery-single {
+  .design-gallery-single {
     grid-template-columns: 1fr;
   }
 

@@ -6,7 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cat Keychain - Treneelie's page</title>
     <link rel="icon" type="image/x-icon" href="../images/logo.jpg">
-    <link href="https://fonts.googleapis.com/css2?family=Bitcount+Grid+Single:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bitcount+Grid+Single:wght@100..900&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="project.css">
     <link rel="stylesheet" href="../sparkle.css">
 
@@ -18,6 +19,7 @@
         gtag('js', new Date());
     </script>
 </head>
+
 <body>
     <main class="project-detail">
         <header class="project-header">
@@ -27,14 +29,66 @@
 
         <section class="project-section project-overview" aria-labelledby="overview-title">
             <h2 id="overview-title">About the project</h2>
-            <p>There's also the option to play Brick Breaker on it. If you have any ideas for things to add, feel
-                free to message me on Instagram.</p>
+            <p> I made a cat keychain with a LED matrix. We can play Brick Breaker on it and also display some
+                animations, such as a cat face or an animated text. </p>
+            <p> I chose an 8x8 matrix because it offers a good balance between size and functionality. A 3x3 LED matrix
+                would be too limited in terms of what it can display, while a larger matrix would require more power.
+            </p>
+            <p>For the battery, I used a CR2032 coin cell, which provides a voltage of 3V.
+                Connecting the LEDs in a daisy chain would not have been suitable, as the electrical requirements could
+                have exceeded the battery's capabilities. In a series connection, the voltages add up, while in a
+                parallel connection, the currents add up.
+            </p>
+            <p>Moreover, without additional components (like a shift
+                register), I would have to connect each LED to an individual pin of the microcontroller, and a
+                microcontroller with 64 pins is too
+                big for a keychain and really not efficient.
+            </p>
+            <p>Instead, I used a technique called Charlieplexing. It takes advantage of the fact that LEDs are diodes,
+                allowing them to be connected in a way that significantly reduces the number of required pins.
+            </p>
+            <div class="design-gallery design-gallery-pair" aria-label="Charlieplexing diagrams">
+                <figure>
+                    <img src="../images/projects/cat_keychain/Charlieplexing-2ports.png" alt="Charlieplexing 2 ports">
+                    <figcaption>Charlieplexing 2 ports</figcaption>
+                </figure>
+                <figure>
+                    <img src="../images/projects/cat_keychain/Charlieplexing-3ports.png" alt="Charlieplexing 3 ports">
+                    <figcaption>Charlieplexing 3 ports</figcaption>
+                </figure>
+            </div>
+
+            <p>For two LEDs, this technique is not particularly useful, but it becomes very efficient as the number of
+                LEDs increases. If n is the number of ports the formula is: n<sup>2</sup> -
+                n = number of LEDs.
+                Since I have 64 LEDs, I need 9 pins: 8<sup>2</sup> - 8 = 56 &lt; 64 &lt; 9<sup>2</sup> - 9 = 72. </p>
+            <div class="design-gallery design-gallery-single" aria-label="Pickguard design">
+                <figure><img src="../images/projects/cat_keychain/charlieplexing.png"
+                        alt="Charlieplexing in this design">
+                    <figcaption>Charlieplexing in my design</figcaption>
+                </figure>
+            </div>
+            <p>Each pin is connected through a resistor to limit the current and protect the LEDs and microcontroller.
+                The resistor value can be calculated using the following formula: R = (VCC -
+                Uled) / I.</p>
+            <p>I used a 0603 LED footprint so that I could solder them by hand while still keeping them small.
+                I chose red LEDs because they generally consume less power than other colours. The capacitor placed
+                after the power source helps smooth out voltage fluctuations and stabilise the supply.
+            </p>
+            <p>For the microcontroller, I chose an ATtiny3216. Its operating voltage ranges from 1.8V to 5.5V, making it
+                a perfect fit for a 3V power supply. It also has enough memory for my project and can easily be
+                programmed using UPDI (Unified Program and Debug Interface).</p>
+            <p>For the overall design, I was inspired by a cat, with two buttons for playing games and a third button, located on its nose, for navigating the menu.
+                To give it a more punk look and create a fur-like effect, I added spikes, crafted from solder applied to
+                copper tape, along the edges of the PCB.
+            </p>
+            <p>For more information, check out my YouTube video:</p>
+
+
+
             <div class="project-youtube">
-                <iframe
-                    src="https://www.youtube.com/embed/bULP1-RncuQ"
-                    title="Cat Keychain project video"
-                    loading="lazy"
-                    referrerpolicy="strict-origin-when-cross-origin"
+                <iframe src="https://www.youtube.com/embed/bULP1-RncuQ" title="Cat Keychain project video"
+                    loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowfullscreen></iframe>
             </div>
@@ -58,35 +112,26 @@
         <section class="project-section" aria-labelledby="gallery-title">
             <h2 id="gallery-title">Details</h2>
             <div class="project-gallery">
-                <figure><img src="../images/projects/cat.jpg" alt="Cat keychain front view"></figure>
-                <figure><img src="../images/projects/cat2.jpg" alt="Cat keychain second view"></figure>
+                <figure><img src="../images/projects/cat_keychain/cat.jpg" alt="Cat keychain front view"></figure>
+                <figure><img src="../images/projects/cat_keychain/cat2.jpg" alt="Cat keychain second view"></figure>
                 <figure class="project-video">
                     <video controls muted>
-                        <source src="../images/projects/catvid.mp4" type="video/mp4">
+                        <source src="../images/projects/cat_keychain/catvid.mp4" type="video/mp4">
                         Your browser does not support the video tag.
                     </video>
                 </figure>
-                <figure class="project-wide"><img src="../images/projects/cat_schematic.png" alt="Cat keychain electronic schematic"></figure>
+                <figure class="project-wide"><img src="../images/projects/cat_keychain/cat_schematic.png"
+                        alt="Cat keychain electronic schematic"></figure>
             </div>
         </section>
         <section class="project-section blog-comments" aria-labelledby="comments-title">
             <h2 id="comments-title">Comments &amp; ideas</h2>
             <div class="blog-comments-widget">
-                <script src="https://giscus.app/client.js"
-                    data-repo="treneelie/blog"
-                    data-repo-id="R_kgDOVBB19Q"
-                    data-category-id="DIC_kwDOVBB19c4DK1GZ"
-                    data-mapping="title"
-                    data-strict="0"
-                    data-reactions-enabled="1"
-                    data-emit-metadata="0"
-                    data-input-position="bottom"
-                    data-theme="catppuccin_latte"
-                    data-lang="en"
-                    data-loading="lazy"
-                    crossorigin="anonymous"
-                    async>
-                </script>
+                <script src="https://giscus.app/client.js" data-repo="treneelie/blog" data-repo-id="R_kgDOVBB19Q"
+                    data-category-id="DIC_kwDOVBB19c4DK1GZ" data-mapping="title" data-strict="0"
+                    data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom"
+                    data-theme="catppuccin_latte" data-lang="en" data-loading="lazy" crossorigin="anonymous" async>
+                    </script>
             </div>
         </section>
     </main>
