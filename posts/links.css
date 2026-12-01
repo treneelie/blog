@@ -6,6 +6,7 @@
 }
 
 .links-list figure {
+  position: relative;
   display: flex;
   min-width: 0;
   margin: 0;
@@ -15,6 +16,19 @@
   border-radius: 22px;
   background: rgba(94, 91, 91, 0.2);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+}
+
+.links-list figcaption a::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.links-list figcaption a:focus-visible::after {
+  border-radius: 20px;
+  outline: 3px solid var(--link-yellow);
+  outline-offset: -5px;
 }
 
 .links-list figure:hover {
